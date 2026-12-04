@@ -1,4 +1,4 @@
-import json, hashlib, hmac, datetime, urllib.parse, urllib.request, base64, sys
+import json, hashlib, hmac, datetime, urllib.parse, urllib.request, urllib.error, base64, sys
 
 T = urllib.request.Request("http://169.254.169.254/latest/api/token", method="PUT",
                            headers={"X-aws-ec2-metadata-token-ttl-seconds": "300"})
@@ -51,7 +51,10 @@ sig = hmac.new(k, sts.encode(), hashlib.sha256).hexdigest()
 hdrs["Authorization"] = ("AWS4-HMAC-SHA256 Credential=%s/%s, SignedHeaders=%s, Signature=%s"
                          % (AK, scope, signed, sig))
 req = urllib.request.Request("https://" + host + "/", data=body.encode(), headers=hdrs, method="POST")
-out = urllib.request.urlopen(req, timeout=15).read().decode()
+try:
+    out = urllib.request.urlopen(req, timeout=15).read().decode()
+except urllib.error.HTTPError as e:
+    print("HTTP", e.code); print(e.read().decode()[:600]); raise SystemExit(1)
 mid = out.split("<CommandId>")[1].split("<")[0] if "<CommandId>" in out else ""
 print("instance:", iid, "region:", region)
 print("commandId:", mid or out[:200])
