@@ -1,0 +1,19 @@
+{
+ "@context": [
+  "https://www.w3.org/ns/activitystreams",
+  "https://w3id.org/security/v1"
+ ],
+ "id": "https://raw.githubusercontent.com/Siyakha3/boz-ssm/main/ap/actor.json",
+ "type": "Person",
+ "preferredUsername": "bozactor",
+ "name": "Boz Actor",
+ "inbox": "https://raw.githubusercontent.com/Siyakha3/boz-ssm/main/ap/inbox.json",
+ "outbox": "https://raw.githubusercontent.com/Siyakha3/boz-ssm/main/ap/outbox.json",
+ "followers": "https://raw.githubusercontent.com/Siyakha3/boz-ssm/main/ap/followers.json",
+ "following": "https://raw.githubusercontent.com/Siyakha3/boz-ssm/main/ap/following.json",
+ "publicKey": {
+  "id": "https://raw.githubusercontent.com/Siyakha3/boz-ssm/main/ap/actor.json#main-key",
+  "owner": "https://raw.githubusercontent.com/Siyakha3/boz-ssm/main/ap/actor.json",
+  "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAt6FeGAwFUxg8WGriswGx\nZhkxdlBt8SpBfnydgkbRjGprSRJX3J1Ize00pUIFIKFwwHx5H82TQWX4qn2nCKZ4\nrCyBvxaaaPKTfiAGa8TQgF9YG6YMrsBhuBYQW1kP36zIN5r75QgLm7+AIvMlK+FI\nTvnu361lN07D3DYFKxF81S7KvmaJ/z3RWHF6k6Zj6qunl0FXXKvsWpnGLLSxZ6j0\nTOVPYbJmh3nPefHeOJmQkkMwq1lFqPfwrK7UeBA6Xda6BnzU+pjqOPV/Sxq02fDr\neugh4DeSQMPm+UWFmpsVEgfKXHFMlRrcesC2ghoXGVG4G7y5USYdPvpr5AoWH/4b\nBwIDAQAB\n-----END PUBLIC KEY-----\n"
+ }
+}
